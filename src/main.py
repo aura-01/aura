@@ -1,3 +1,21 @@
+import json
+
+def load_history():
+    try:
+        with open("data/conversation_history.json", "r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        print("Aura: No conversation history found. Starting a new conversation.")
+        return []
+    except json.JSONDecodeError as error:
+        print("Aura: Your conversation history file is corrupted.")
+        print(f"Aura: Error details: {error}")
+        raise
+
+def save_history(history):
+    with open("data/conversation_history.json", "w", encoding="utf-8") as file:
+        json.dump(history, file, ensure_ascii=False, indent=4)
+
 
 def greet_user():
     print("=======================================")
@@ -41,8 +59,7 @@ def get_response(user_input, user_name):
 
 def run_aura():
     user_name = greet_user()
-
-    conversation_history = []  # To store the conversation history
+    conversation_history = load_history()
 
     while True:
         user_input = input("You: ").strip().lower()  # Input normalization
@@ -72,6 +89,7 @@ def run_aura():
         response = get_response(user_input, user_name)
         conversation_history.append({"role": "assistant", "content": response})  # Store assistant's response in history
         print("Aura:", response)
+        save_history(conversation_history)  # Save conversation history to JSON file
 
 
 if __name__ == "__main__":

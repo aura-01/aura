@@ -1,21 +1,5 @@
-import json
-
-def load_history():
-    try:
-        with open("data/conversation_history.json", "r", encoding="utf-8") as file:
-            return json.load(file)
-    except FileNotFoundError:
-        print("Aura: No conversation history found. Starting a new conversation.")
-        return []
-    except json.JSONDecodeError as error:
-        print("Aura: Your conversation history file is corrupted.")
-        print(f"Aura: Error details: {error}")
-        raise
-
-def save_history(history):
-    with open("data/conversation_history.json", "w", encoding="utf-8") as file:
-        json.dump(history, file, ensure_ascii=False, indent=4)
-
+from src.storage import load_history, save_history
+from src.response import get_response
 
 def greet_user():
     print("=======================================")
@@ -35,26 +19,6 @@ def greet_user():
     return name
 
 
-def get_response(user_input, user_name):
-    user_input = user_input.strip().lower()
-
-    if user_input in ("hello", "hi"):
-        return f"Hello {user_name}! How can I help you?"
-
-    elif user_input == "how are you?":
-        return "I'm functioning perfectly!"
-
-    elif user_input == "help":
-        return (
-            "Here are some things you can ask me:\n"
-            "- hello or hi to greet me\n"
-            "- how are you? to ask about my well-being\n"
-            "- help to see available commands\n"
-            "- exit or quit to end the conversation"
-        )
-
-    else:
-        return "I'm not sure about your question. Please ask something else."
 
 
 def run_aura():

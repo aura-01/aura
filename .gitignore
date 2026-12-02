@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .env
 data/conversation_history.json
+.DS_Store
